@@ -1,0 +1,21 @@
+<ion-card>
+  <!-- UT3.8 · Imágenes -->
+  <ion-img [src]="carta.imagen" [alt]="carta.nombre"></ion-img>
+
+  <ion-card-header>
+    <ion-card-title>{{ carta.nombre }}</ion-card-title>
+    <ion-card-subtitle>
+      <ion-icon name="flame"></ion-icon> {{ carta.tipo }} · {{ carta.rareza }}
+    </ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <!-- UT3.3 · Utilidades flexbox de Ionic -->
+    <div class="ion-justify-content-between ion-align-items-center" style="display: flex">
+      <strong class="precio">{{ carta.precio | currency: 'EUR' }}</strong>
+      <ion-button #boton size="small" (click)="onAnadir()">
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-card-content>
+</ion-card>

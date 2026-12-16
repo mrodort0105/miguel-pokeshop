@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tu carrito</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar.emit()" aria-label="Cerrar carrito"><ion-icon slot="icon-only" name="close"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (lineas.length === 0) {
+    <div class="vacio">
+      <ion-icon name="cart-outline"></ion-icon>
+      <h2>Tu carrito está vacío</h2>
+      <p>Añade alguna carta del catálogo para empezar tu colección.</p>
+      <ion-button (click)="cerrar.emit()">Ver catálogo</ion-button>
+    </div>
+  } @else {
+    <p class="pista">Desliza una carta hacia la izquierda para quitarla.</p>
+
+    <!-- UT3.12 · Gesto de deslizar con ion-item-sliding -->
+    <ion-list lines="none" class="lista">
+      @for (l of lineas; track l.carta.id) {
+        <ion-item-sliding>
+          <ion-item>
+            <div slot="start" class="mini"><ion-img [src]="l.carta.imagen" [alt]="l.carta.nombre"></ion-img></div>
+            <ion-label>
+              <h3>{{ l.carta.nombre }}</h3>
+              <p>{{ l.carta.precio | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }} · {{ l.carta.rareza }}</p>
+            </ion-label>
+            <div slot="end" class="cantidad">
+              <ion-button fill="outline" size="small" (click)="cambiarCantidad.emit({ id: l.carta.id, delta: -1 })" [attr.aria-label]="'Quitar una unidad de ' + l.carta.nombre">
+                <ion-icon slot="icon-only" name="remove"></ion-icon>
+              </ion-button>
+              <span>{{ l.cantidad }}</span>
+              <ion-button fill="outline" size="small" [disabled]="l.cantidad >= l.carta.stock" (click)="cambiarCantidad.emit({ id: l.carta.id, delta: 1 })" [attr.aria-label]="'Añadir una unidad de ' + l.carta.nombre">
+                <ion-icon slot="icon-only" name="add"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option color="primary" (click)="quitar.emit(l.carta.id)">
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      }
+    </ion-list>
+
+    <!-- UT3.9 · Formulario de pedido -->
+    <form #f="ngForm" (ngSubmit)="enviar()" novalidate class="formulario">
+      <h2>Datos de envío</h2>
+
+      <ion-input label="Nombre completo" labelPlacement="floating" fill="outline" name="nombre" required minlength="3"
+        [(ngModel)]="datos.nombre" #nombre="ngModel"></ion-input>
+      @if (nombre.invalid && (nombre.touched || intentado)) { <ion-note color="danger">Escribe tu nombre (mínimo 3 letras).</ion-note> }
+
+      <ion-input label="Correo electrónico" labelPlacement="floating" fill="outline" type="email" name="email" required email
+        [(ngModel)]="datos.email" #email="ngModel"></ion-input>
+      @if (email.invalid && (email.touched || intentado)) { <ion-note color="danger">Introduce un correo válido, por ejemplo ash&#64;pueblopaleta.es</ion-note> }
+
+      <ion-input label="Dirección de entrega" labelPlacement="floating" fill="outline" name="direccion" required minlength="8"
+        [(ngModel)]="datos.direccion" #direccion="ngModel"></ion-input>
+      @if (direccion.invalid && (direccion.touched || intentado)) { <ion-note color="danger">Indica calle, número y ciudad.</ion-note> }
+
+      <ion-radio-group name="envio" [(ngModel)]="datos.envio">
+        <ion-radio value="estandar" labelPlacement="end" justify="start">Envío estándar (3-5 días) · {{ COSTE_ENVIO.estandar | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}</ion-radio>
+        <ion-radio value="express" labelPlacement="end" justify="start">Envío exprés (24 h) · {{ COSTE_ENVIO.express | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}</ion-radio>
+      </ion-radio-group>
+
+      <ion-checkbox name="terminos" [(ngModel)]="datos.terminos" labelPlacement="end" justify="start">Acepto las condiciones de compra</ion-checkbox>
+      @if (intentado && !datos.terminos) { <ion-note color="danger">Debes aceptar las condiciones para continuar.</ion-note> }
+
+    </form>
+  }
+</ion-content>
+
+@if (lineas.length > 0) {
+  <ion-footer>
+    <ion-toolbar class="totales">
+      <div class="fila"><span>Subtotal</span><span>{{ subtotal | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}</span></div>
+      <div class="fila"><span>Envío</span><span>{{ envio | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}</span></div>
+      <div class="fila total"><span>Total</span><span>{{ total | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}</span></div>
+      <ion-button expand="block" color="primary" (click)="enviar()">
+        <ion-icon slot="start" name="bag-check-outline"></ion-icon>
+        Finalizar pedido
+      </ion-button>
+    </ion-toolbar>
+  </ion-footer>
+}

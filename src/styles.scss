@@ -1,0 +1,16 @@
+/* Estilos globales */
+ion-modal {
+  --border-radius: 20px;
+}
+
+ion-toast {
+  --border-radius: 14px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,65 @@
+/* UT3.4 · Theming con variables CSS — paleta de miguel-Pokeshop */
+
+:root {
+  /* UT3.7 · Tipografías */
+  --ion-font-family: 'DM Sans', system-ui, sans-serif;
+  --font-titulo: 'Bricolage Grotesque Variable', 'DM Sans', sans-serif;
+
+  --ion-color-primary: #e5382b;
+  --ion-color-primary-rgb: 229, 56, 43;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ca3126;
+  --ion-color-primary-tint: #e84b3f;
+
+  --ion-color-secondary: #ffc914;
+  --ion-color-secondary-rgb: 255, 201, 20;
+  --ion-color-secondary-contrast: #151a33;
+  --ion-color-secondary-contrast-rgb: 21, 26, 51;
+  --ion-color-secondary-shade: #e0b012;
+  --ion-color-secondary-tint: #ffce2d;
+
+  --ion-color-tertiary: #2f5fd0;
+  --ion-color-tertiary-rgb: 47, 95, 208;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #2954b7;
+  --ion-color-tertiary-tint: #4470d5;
+
+  --ion-background-color: #eaeef7;
+  --ion-background-color-rgb: 234, 238, 247;
+  --ion-text-color: #151a33;
+  --ion-text-color-rgb: 21, 26, 51;
+  --ion-toolbar-background: #151a33;
+  --ion-toolbar-color: #ffffff;
+  --ion-card-background: #ffffff;
+
+  /* Colores por tipo de carta */
+  --tipo-fuego: #f0762c;
+  --tipo-agua: #3b8fe0;
+  --tipo-planta: #3fa456;
+  --tipo-electrico: #e8b90c;
+  --tipo-psiquico: #b04fc9;
+  --tipo-lucha: #b5562f;
+  --tipo-incoloro: #8a93a6;
+}
+
+/* UT3.5 · Modo oscuro (se activa con la clase .ion-palette-dark en <html>) */
+:root.ion-palette-dark {
+  --ion-background-color: #0e1124;
+  --ion-background-color-rgb: 14, 17, 36;
+  --ion-text-color: #eef1fb;
+  --ion-text-color-rgb: 238, 241, 251;
+  --ion-toolbar-background: #0a0c1a;
+  --ion-card-background: #181d3a;
+  --ion-item-background: #181d3a;
+  --ion-color-step-50: #141934;
+  --ion-color-step-100: #1b2140;
+  --ion-color-step-150: #232a4b;
+  --ion-color-step-200: #2c3457;
+}
+
+h1, h2, h3, ion-title {
+  font-family: var(--font-titulo);
+  letter-spacing: -0.01em;
+}

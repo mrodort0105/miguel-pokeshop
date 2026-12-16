@@ -1,0 +1,41 @@
+.vacio {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 48px 12px;
+  ion-icon { font-size: 64px; color: var(--ion-color-medium); }
+  h2 { margin: 12px 0 4px; }
+  p { margin: 0 0 16px; color: var(--ion-color-medium); max-width: 28ch; }
+}
+
+.pista { margin: 0 0 8px; color: var(--ion-color-medium); font-size: 0.85rem; }
+
+.lista { background: transparent; padding: 0; }
+ion-item-sliding { margin-bottom: 8px; border-radius: 14px; overflow: hidden; }
+ion-item { --background: var(--ion-card-background); --padding-start: 10px; }
+
+.mini { width: 48px; margin: 8px 0; ion-img { aspect-ratio: 5 / 7; } }
+
+ion-label h3 { font-family: var(--font-titulo); font-weight: 700; }
+
+.cantidad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  span { min-width: 18px; text-align: center; font-weight: 700; }
+}
+
+.formulario {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  h2 { margin: 0 0 4px; font-size: 1.2rem; }
+  ion-note { margin-top: -4px; font-size: 0.8rem; }
+  ion-radio-group { display: grid; gap: 6px; margin: 4px 0; }
+}
+
+.totales {
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  .fila { display: flex; justify-content: space-between; padding: 2px 0; }
+  .total { font-family: var(--font-titulo); font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+}
